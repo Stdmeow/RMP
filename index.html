@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLANCE - Интернет-магазин электроники</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Хедер -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>GLANCE</h1>
+                </div>
+                <div class="search">
+                    <input type="text" placeholder="Поиск" class="search-input">
+                    <button class="search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M21 21L16.514 16.506L21 21ZM19 10.5C19 15.194 15.194 19 10.5 19C5.806 19 2 15.194 2 10.5C2 5.806 5.806 2 10.5 2C15.194 2 19 5.806 19 10.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+                <nav class="nav">
+                    <a href="#" class="nav-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M3 6H21L19 20H5L3 6Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M8 6V4C8 2.89543 8.89543 2 10 2H14C15.1046 2 16 2.89543 16 4V6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Каталог</span>
+                    </a>
+                    <a href="#" class="nav-item cart-link" onclick="openCart()">
+                        <div class="cart-icon-wrapper">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <path d="M3 3H5L5.4 5M7 13H17L21 5H5.4M7 13L5.4 5M7 13L4.7 15.3C4.3 15.7 4.6 16.5 5.1 16.5H17M17 13V19C17 20.1 16.1 21 15 21H9C7.9 21 7 20.1 7 19V13M17 13H7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </div>
+                        <span>Корзина</span>
+                    </a>
+                    <a href="#" class="nav-item">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Профиль</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Главный контент -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h2 class="hero-title">Умная колонка</h2>
+                        <div class="hero-discount">СКИДКА 30%</div>
+                        <p class="hero-subtitle">при покупке второго товара</p>
+                        <button class="hero-cta-btn">Купить сейчас</button>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://via.placeholder.com/400x300/2D2D2D/FFFFFF?text=Yandex+Station" alt="Умная колонка Yandex" class="hero-img">
+                        <div class="hero-features">
+                            <div class="feature-item">
+                                <span class="feature-icon">🎵</span>
+                                <span class="feature-text">Высокое качество звука</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">🎤</span>
+                                <span class="feature-text">Голосовое управление</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-icon">📱</span>
+                                <span class="feature-text">Управление со смартфона</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="hero-nav hero-nav-left">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <button class="hero-nav hero-nav-right">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="hero-indicators" id="heroIndicators"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Популярные товары -->
+        <section class="popular-section">
+            <div class="container">
+                <h2 class="section-title">Популярные товары</h2>
+                <div class="popular-grid">
+                    <div class="popular-card">
+                        <div class="popular-image">
+                            <img src="https://via.placeholder.com/200x150/1E3A8A/FFFFFF?text=iPhone+14" alt="iPhone 14">
+                            <div class="popular-badge">Хит продаж</div>
+                        </div>
+                        <div class="popular-info">
+                            <h3 class="popular-name">iPhone 14 128GB</h3>
+                            <div class="popular-price">84 999 ₽</div>
+                            <button class="popular-btn" onclick="addToCart(1)">В корзину</button>
+                        </div>
+                    </div>
+                    <div class="popular-card">
+                        <div class="popular-image">
+                            <img src="https://via.placeholder.com/200x150/374151/FFFFFF?text=MacBook" alt="MacBook">
+                            <div class="popular-badge">Новинка</div>
+                        </div>
+                        <div class="popular-info">
+                            <h3 class="popular-name">MacBook Air M2</h3>
+                            <div class="popular-price">129 999 ₽</div>
+                            <button class="popular-btn" onclick="addToCart(2)">В корзину</button>
+                        </div>
+                    </div>
+                    <div class="popular-card">
+                        <div class="popular-image">
+                            <img src="https://via.placeholder.com/200x150/7C3AED/FFFFFF?text=iPad" alt="iPad">
+                            <div class="popular-badge">Скидка</div>
+                        </div>
+                        <div class="popular-info">
+                            <h3 class="popular-name">iPad Air 5</h3>
+                            <div class="popular-price">59 999 ₽</div>
+                            <button class="popular-btn" onclick="addToCart(3)">В корзину</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Каталог категорий -->
+        <section class="catalog-section">
+            <div class="container">
+                <h2 class="catalog-title">Каталог</h2>
+                <div class="catalog-grid">
+                    <div class="category-card">
+                        <div class="category-image">
+                            <img src="https://via.placeholder.com/200x150/1E3A8A/FFFFFF?text=iPhone" alt="Смартфоны">
+                        </div>
+                        <h3 class="category-name">Смартфоны</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-image">
+                            <img src="https://via.placeholder.com/200x150/374151/FFFFFF?text=Laptop" alt="Ноутбуки">
+                        </div>
+                        <h3 class="category-name">Ноутбуки</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-image">
+                            <img src="https://via.placeholder.com/200x150/7C3AED/FFFFFF?text=iMac" alt="Компьютеры">
+                        </div>
+                        <h3 class="category-name">Компьютеры</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-image">
+                            <img src="https://via.placeholder.com/200x150/1F2937/FFFFFF?text=TV" alt="Телевизоры">
+                        </div>
+                        <h3 class="category-name">Телевизоры</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-image">
+                            <img src="https://via.placeholder.com/200x150/1E40AF/FFFFFF?text=iPad" alt="Планшеты">
+                        </div>
+                        <h3 class="category-name">Планшеты</h3>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-image">
+                            <img src="https://via.placeholder.com/200x150/2D2D2D/FFFFFF?text=Speaker" alt="Колонки">
+                        </div>
+                        <h3 class="category-name">Колонки</h3>
+                    </div>
+                </div>
+                <div class="catalog-navigation">
+                    <button class="catalog-nav-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <div class="catalog-pagination">
+                        <span class="pagination-text">&lt; 1/4 &gt;</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Модальное окно корзины -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-overlay" onclick="closeCart()"></div>
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2 class="cart-title">Корзина</h2>
+                <button class="cart-close" onclick="closeCart()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="cart-body" id="cartBody">
+                <div class="cart-empty">
+                    <div class="cart-empty-icon">🛒</div>
+                    <p class="cart-empty-text">Ваша корзина пуста</p>
+                    <button class="cart-empty-btn" onclick="closeCart()">Продолжить покупки</button>
+                </div>
+            </div>
+            <div class="cart-footer" id="cartFooter" style="display: none;">
+                <div class="cart-total">
+                    <span class="cart-total-label">Итого:</span>
+                    <span class="cart-total-price" id="cartTotalPrice">0 ₽</span>
+                </div>
+                <button class="cart-checkout-btn">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
